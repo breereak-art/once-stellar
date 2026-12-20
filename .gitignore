@@ -1,0 +1,10 @@
+node_modules/
+contract/target/
+contract/test_snapshots/
+.demo-keys*
+.once.sqlite*
+.env*
+dist/
+results.json
+
+ONCE_Testnet_Replay_Proof.json

@@ -1,0 +1,55 @@
+{
+  "network": "Stellar Testnet",
+  "capturedAt": "2026-12-20T21:34:47.139Z",
+  "contract": "CAE5B4IXK67ILD3HNAHP5KCEKHWG7CBJZHMJ3FLSHYNB6YWPAJQMSY6K",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "payer": "GCHQZIF3L4LB7SHZL7TZJAP3C2QNU5Q2YF54M3ZFMKVSUUJKFVJAGB57",
+  "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT",
+  "reference": "judge-proof-2796643c-0b9f-4c70-8e0e-f02f92fa6093",
+  "amountStroops": "10000",
+  "attempts": 10,
+  "journalLookups": 8,
+  "successfulTransactions": 2,
+  "balancesStroops": {
+    "before": "100000010000",
+    "afterFirst": "100000020000",
+    "afterReplay": "100000020000",
+    "firstDelta": "10000",
+    "replayDelta": "0"
+  },
+  "firstTx": {
+    "hash": "c49459eaa4defb405c19bee6f627de58ad8b390b580db6105e9e80d72f9e9c83",
+    "ledger": 6355763,
+    "createdAt": "1797802471",
+    "status": "SUCCESS",
+    "transfers": [
+      {
+        "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "topics": [
+          "transfer",
+          "GCHQZIF3L4LB7SHZL7TZJAP3C2QNU5Q2YF54M3ZFMKVSUUJKFVJAGB57",
+          "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT",
+          "native"
+        ],
+        "amount": "10000"
+      }
+    ],
+    "contractEventsXdr": [
+      "AAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAEAAAAAAAAABAAAAA8AAAAIdHJhbnNmZXIAAAASAAAAAAAAAACPDKC7XxYfyPlf55SB+xag2nYawXvGbyViqypRKi1SAwAAABIAAAAAAAAAACZiPhD7sqClxdNOONfeiZIzwNqXaXOTSTddTHms9XnSAAAADgAAAAZuYXRpdmUAAAAAAAoAAAAAAAAAAAAAAAAAACcQ"
+    ]
+  },
+  "replayTx": {
+    "hash": "3b247451a63e1b2484d40866ff094e3395a5d5fc0a8917f0656d63f5690b06ae",
+    "ledger": 6355765,
+    "createdAt": "1797802481",
+    "status": "SUCCESS",
+    "transfers": [],
+    "contractEventsXdr": []
+  },
+  "receipt": {
+    "amount": "10000",
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "ledger": 6355763,
+    "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT"
+  }
+}

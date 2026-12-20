@@ -1,0 +1,7 @@
+{
+  "network": "testnet",
+  "contract": "CAE5B4IXK67ILD3HNAHP5KCEKHWG7CBJZHMJ3FLSHYNB6YWPAJQMSY6K",
+  "upload": "86ad2c9ea541affb03b5ec414697a158099f40f99a52bf5aafaa2b63afcea5ff",
+  "create": "4f78e0c5a9221fb6f37b61e51a7370fc1acce37834d56843da174f08b069d64a",
+  "wasm": "a02fd964aef99bd5218e96f21f7d3d8b8c94f485dfd2ff6ea8381ec6e16619af"
+}

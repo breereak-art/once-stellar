@@ -1,0 +1,154 @@
+{
+  "prefix": "aaa27f16-59f2-4b65-b917-5849a208dcb9",
+  "contract": "CAE5B4IXK67ILD3HNAHP5KCEKHWG7CBJZHMJ3FLSHYNB6YWPAJQMSY6K",
+  "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF",
+  "reports": [
+    {
+      "title": "Lost response",
+      "check": "Recovered from one broadcast",
+      "rows": [
+        {
+          "hash": "ca461c3ae06ea52098f31c576565561cefe70a5a548b17ff49e83825e9d2d307",
+          "channel": "GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD",
+          "sequence": "27090033773117449",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307452,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "title": "Ten attempts",
+      "check": "Two independent transactions, one transfer",
+      "rows": [
+        {
+          "hash": "837e39d3064a9ea7170cce86efe994f69e0c324a64c264c38625376320f4b6b3",
+          "channel": "GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ",
+          "sequence": "27090038068084742",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307453,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        },
+        {
+          "hash": "300f345b755ba222b58f83cf384111e00f52a7b48077854e23bd32bfffd5e5bf",
+          "channel": "GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD",
+          "sequence": "27090033773117450",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307453,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "title": "Worker killed",
+      "check": "Recovered from SQLite after SIGKILL",
+      "rows": [
+        {
+          "hash": "9b9147b230836902300ed552068cf0cb1dc13a1fb39de2405cf86487027ca3bd",
+          "channel": "GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD",
+          "sequence": "27090033773117451",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307456,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "title": "Concurrent payments",
+      "check": "Four distinct channel and sequence pairs",
+      "rows": [
+        {
+          "hash": "ada1b7021b9ade77be494096a0d2b4e0cf7c3f39faa9345ab61bfaa620984c8b",
+          "channel": "GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD",
+          "sequence": "27090033773117452",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307457,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        },
+        {
+          "hash": "ab3fa5e01b063a6fd5e8301e11c94c77feb211d0c93769445fbc9a517d7c5ccc",
+          "channel": "GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ",
+          "sequence": "27090038068084743",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307458,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        },
+        {
+          "hash": "9a93de3ba9bcb43410bc24bd7158310989bcbfa112e2646ff9d763b17248a50f",
+          "channel": "GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD",
+          "sequence": "27090033773117453",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307458,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        },
+        {
+          "hash": "9b7fae8c45fd2dc280d143d3ae0c313de4c7c4697ea7fc0b22582cbf55e194d0",
+          "channel": "GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD",
+          "sequence": "27090033773117454",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307459,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "title": "RPC outage",
+      "check": "Injected failure, live fallback and total balance verified",
+      "rows": [
+        {
+          "hash": "7991eb8e8c83adcf3f6418642474310eee7d3745d135d847d04bd4ac399b9ef2",
+          "channel": "GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ",
+          "sequence": "27090038068084744",
+          "state": "settled",
+          "receipt": {
+            "amount": "10000",
+            "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+            "ledger": 6307460,
+            "recipient": "GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"
+          },
+          "status": "SUCCESS"
+        }
+      ]
+    }
+  ]
+}

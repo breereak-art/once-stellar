@@ -1,0 +1,36 @@
+{
+  "name": "once-stellar",
+  "version": "0.1.0",
+  "description": "At-most-once settlement per payer and reference on Stellar testnet",
+  "main": "./dist/index.js",
+  "scripts": {
+    "test": "tsc && node --test test/*.ts",
+    "build": "tsc -p tsconfig.build.json && node lab/declarations.ts",
+    "setup": "node lab/setup.ts",
+    "deploy": "node lab/deploy.ts",
+    "chaos": "node lab/run.ts",
+    "lab": "node lab/server.ts",
+    "report": "node lab/report.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

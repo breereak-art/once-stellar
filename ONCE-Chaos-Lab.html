@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ONCE · Chaos Lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f6f0;
+      color: #172720;
+      margin: 0;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 940px;
+      margin: auto;
+      padding: 32px 5%;
+    }
+    header,
+    section,
+    summary,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header {
+      border-bottom: 1px solid #bec7bf;
+      padding-bottom: 20px;
+    }
+    b {
+      letter-spacing: -2px;
+      font-size: 29px;
+    }
+    b:before {
+      content: "◉";
+      margin-right: 7px;
+      color: #17724e;
+    }
+    small,
+    button,
+    a,
+    footer,
+    em {
+      font: 12px monospace;
+    }
+    small,
+    em {
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    section {
+      padding: 40px 0 26px;
+    }
+    h1 {
+      font-size: clamp(40px, 7vw, 68px);
+      letter-spacing: -0.07em;
+      margin: 0;
+    }
+    p {
+      color: #52605c;
+      line-height: 1.45;
+      margin: 8px 0;
+    }
+    button {
+      padding: 16px 21px;
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      background: #154434;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    article {
+      background: #172e26;
+      color: #edffda;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    strong {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+    progress {
+      width: 100%;
+      accent-color: #b9fa75;
+      height: 8px;
+    }
+    details {
+      border-bottom: 1px solid #c6cec6;
+      padding: 20px 5px;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    summary div {
+      flex: 1;
+    }
+    summary p {
+      font-size: 14px;
+      margin: 4px 0 0;
+    }
+    em {
+      color: #136643;
+      background: #d5efd8;
+      padding: 7px;
+      border-radius: 5px;
+    }
+    i {
+      font: 14px monospace;
+      color: #62736a;
+    }
+    a {
+      display: block;
+      color: #126449;
+      overflow-wrap: anywhere;
+      line-height: 1.8;
+    }
+    footer {
+      margin: 24px 0;
+      display: block;
+      color: #52605c;
+    }
+    footer a {
+      margin-top: 6px;
+    }
+    @media (max-width: 590px) {
+      section {
+        align-items: start;
+        flex-direction: column;
+      }
+      i {
+        display: none;
+      }
+      summary {
+        gap: 8px;
+      }
+      em {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <main>
+    <header><b>ONCE</b><small>Stellar / Testnet</small></header>
+    <section>
+      <div>
+        <h1>Chaos Lab</h1>
+        <p>Payments can fail. They shouldn't happen twice.</p>
+      </div>
+      <button hidden>Run all five ↗</button>
+    </section>
+    <article>
+      <strong id="score">Loading evidence…</strong
+      ><progress max="5" value="0"></progress><br /><br /><small
+        id="mode"
+      ></small>
+    </article>
+    <div id="cases"></div>
+    <footer id="info"></footer>
+  </main>
+  <script>
+    const saved={"data":{"prefix":"cf358ae5-c680-4ab3-b988-1ce3a5752b49","contract":"CAE5B4IXK67ILD3HNAHP5KCEKHWG7CBJZHMJ3FLSHYNB6YWPAJQMSY6K","recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF","reports":[{"title":"Lost response","check":"Recovered from one broadcast","rows":[{"hash":"f107c4b45da9d1ece7b12a01bdcad104c22653b83fc78622d307be58a554a6a9","channel":"GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD","sequence":"27090033773117444","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307426,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"}]},{"title":"Ten attempts","check":"Two independent transactions, one transfer","rows":[{"hash":"ecd102fa3e13207356f5690574e04a5f4b1e1db16aaddea1c30368b88aa121eb","channel":"GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ","sequence":"27090038068084738","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307427,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"},{"hash":"4512669f0dd81c11555262dddc05551b5c2a298feedfa7520354b372e2e17c5c","channel":"GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD","sequence":"27090033773117445","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307427,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"}]},{"title":"Worker killed","check":"Recovered from SQLite after SIGKILL","rows":[{"hash":"4f6e9172883599cb2402fe98818137a2152bb3e324d6374f20a45659c7996099","channel":"GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD","sequence":"27090033773117446","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307430,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"}]},{"title":"Concurrent payments","check":"Four distinct channel and sequence pairs","rows":[{"hash":"4489cd1172c5d91565f2af55461886b2724d3e387e618bea758e0bb89f366172","channel":"GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD","sequence":"27090033773117447","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307431,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"},{"hash":"45be53956ec3c56b82565e7eb5fe2811e19c5e3ab7b1d4dd53ba2edbb483b498","channel":"GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ","sequence":"27090038068084739","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307431,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"},{"hash":"2054ee78c43276c434815bc4965d2109c41d6bc68e683dcf9e2e75da3ed3bec9","channel":"GAOZ5G4NNB5AULGR7Z7YIDCUNGDOL73UPHQLAOLXYPWPYG3VT3WFUBDD","sequence":"27090033773117448","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307432,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"},{"hash":"c5bf5e6f21932fd5070d26cc8a79bc60a224f1d2227235421d29a9a79b909537","channel":"GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ","sequence":"27090038068084740","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307432,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"}]},{"title":"RPC outage","check":"Injected failure, live fallback and total balance verified","rows":[{"hash":"74dc0a1344b72b960b3085fc423ed91317a041d3cac3b9d2a1fc0b1578bde54f","channel":"GAA7SHUATISLL7LGXW2DYKFKADUESZNC37B6DX75RDUZA4CCQOFWKMEZ","sequence":"27090038068084741","state":"settled","receipt":{"amount":"10000","asset":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC","ledger":6307433,"recipient":"GCFX2V63VY3AT73F4CIFX7FXDPKE76PZIE6P4FPEY4RCUGB455ZDV7DF"},"status":"SUCCESS"}]}]}};
+    const titles = [
+      "Lost response",
+      "Ten attempts",
+      "Worker killed",
+      "Concurrent payments",
+      "RPC outage",
+    ];
+    const button = document.querySelector("button");
+    const el = (tag, txt) => {
+      const e = document.createElement(tag);
+      e.textContent = txt;
+      return e;
+    };
+    const link = (type, id) => {
+      const a = el("a", id + " ↗");
+      a.href =
+        "https://stellar.expert/explorer/testnet/" +
+        type +
+        "/" +
+        encodeURIComponent(id);
+      a.target = "_blank";
+      a.rel = "noopener";
+      return a;
+    };
+    let prev = "";
+    async function render() {
+      const state = saved || (await fetch("/state").then((r) => r.json()));
+      const { running, current, error, data } = state;
+      if (prev === JSON.stringify(state)) return;
+      prev = JSON.stringify(state);
+      button.hidden = !!saved;
+      button.disabled = !!running;
+      button.textContent = running ? "Running…" : "Run all five ↗";
+      const reports = data?.reports || [];
+      document.querySelector("#mode").textContent =
+        error ||
+        (running
+          ? "Live testnet run · In progress"
+          : current
+            ? "Live run complete"
+            : "Saved testnet run · Expand a check to verify");
+      document.querySelector("#score").textContent =
+        reports.length + " / 5 checks passed";
+      document.querySelector("progress").value = reports.length;
+      const list = document.querySelector("#cases");
+      list.replaceChildren();
+      titles.forEach((title, n) => {
+        const r = reports[n],
+          d = el("details", ""),
+          s = el("summary", ""),
+          body = el("div", title);
+        body.append(el("p", r?.check || "Awaiting result"));
+        s.append(
+          el("i", "0" + (n + 1)),
+          body,
+          el(
+            r ? "em" : "small",
+            r
+              ? "✓ Pass"
+              : running && n === reports.length
+                ? "Testing"
+                : "Pending",
+          ),
+        );
+        d.append(s);
+        for (const row of r?.rows || []) {
+          d.append(
+            el(
+              "p",
+              "Receipt ledger " +
+                row.receipt.ledger +
+                " · Channel " +
+                row.channel.slice(0, 7) +
+                "… · Sequence " +
+                row.sequence,
+            ),
+            link("tx", row.hash),
+          );
+        }
+        list.append(d);
+      });
+      const info = document.querySelector("#info");
+      info.replaceChildren();
+      if (data)
+        info.append(
+          "SOROBAN CONTRACT",
+          link("contract", data.contract),
+          el(
+            "p",
+            "Test asset only · 0.001 XLM per unique payment · RPC outage and lost response injected locally.",
+          ),
+        );
+    }
+    button.onclick = async () => {
+      button.disabled = true;
+      await fetch("/run", { method: "POST", headers: { "x-once": "lab" } });
+      render();
+    };
+    render();
+    if (!saved) setInterval(render, 1500);
+  </script>
+</html>
