@@ -1,3 +1,5 @@
+> **Run ONCE:** [Download the complete source bundle](ONCE_Bree_Release.zip), extract it, and run the commands below from the extracted folder. The [raw testnet proof](testnet-replay-2026-12-20.json) is also available directly here.
+
 # ONCE
 
 A payout times out. Did it fail, or did it go through and lose the response? ONCE lets an app retry the same payout reference without a second settlement through the same contract. [SDK issue #1599](https://github.com/stellar/js-stellar-sdk/issues/1599) describes the related need for sequence-safe submission and channel account pooling.
