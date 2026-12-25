@@ -10,7 +10,8 @@
     "deploy": "node lab/deploy.ts",
     "chaos": "node lab/run.ts",
     "lab": "node lab/server.ts",
-    "report": "node lab/report.ts"
+    "report": "node lab/report.ts",
+    "rescue": "node --use-env-proxy rescue/server.mjs"
   },
   "keywords": [],
   "author": "",

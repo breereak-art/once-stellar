@@ -1,6 +1,29 @@
-> **Run ONCE:** [Download the complete source bundle](ONCE_Bree_Release.zip), extract it, and run the commands below from the extracted folder. The [raw testnet proof](testnet-replay-2026-12-20.json) is also available directly here.
+# ONCE Payroll Rescue · Bree
 
-# ONCE
+**Which payroll rows settled after the worker disappeared?** [Judge pitch](PITCH.md) · [Original replay evidence](testnet-replay-2026-12-20.json) · [Read-only capture](rescue/recorded.json)
+
+Use the current source tree with Node 24.12+ and npm. The [original release](ONCE_Bree_Release.zip) preserves the earlier Chaos Lab.
+
+```sh
+npm ci
+npm test
+npm run build
+npm run rescue
+```
+
+Open [Payroll Rescue](http://127.0.0.1:4173). No setup, wallet or funding required. Start with [the synthetic CSV](rescue/payroll.csv), choose **Simulate interruption**, then **Inspect live receipts**. The crash is simulated. Each live inspection starts a new Node process without a journal or hash. Expand each reference to inspect the full fields. Save JSON for the read log and before/after native balance in stroops for the fixed fixture recipient. Concurrent activity could change that balance.
+
+| Row | Expected with the December fixture | Decision |
+|---|---|---|
+| Salary | Paid | Receipt matches amount, recipient and token |
+| Bonus | Unresolved | Same amount and recipient, separate reference. Investigate |
+| Salary edit | Conflict | Same reference with 12,500 instead of 10,000 stroops. Stop |
+
+The salary label reuses the December 20 proof reference. These are synthetic scenarios. Use only synthetic data. The editor accepts 1–10 simple unquoted rows with the supplied header, exact ASCII references of 1–96 letters, digits or `-_.:`, G accounts, C token addresses and positive integer i128 stroops. Apply edits before inspecting. The payer and contract are pinned in [scope](rescue/scope.json). The worker uses Stellar.receipt with only account lookup and unsigned simulation exposed to it. There is no signing key or broadcast route.
+
+**Unresolved never proves unpaid.** Invalid data, missing or archived state, expired deployments, testnet resets and unavailable RPC can prevent confirmation. Choose **Recorded run** for the dated December 25 fallback with the original CSV. The separate [history check](rescue/history.json) runs with `node --use-env-proxy rescue/history.mjs`. Compare the original ledger with getHealth.oldestLedger before interpreting NOT_FOUND. A transaction outside retention may disappear from RPC history independently of a receipt. Never retry based on absence alone.
+
+## Original SDK and Chaos Lab
 
 A payout times out. Did it fail, or did it go through and lose the response? ONCE lets an app retry the same payout reference without a second settlement through the same contract. [SDK issue #1599](https://github.com/stellar/js-stellar-sdk/issues/1599) describes the related need for sequence-safe submission and channel account pooling.
 
@@ -8,11 +31,11 @@ A payout times out. Did it fail, or did it go through and lose the response? ONC
 
 *Payments can fail. They shouldn't happen twice.*
 
-## Live testnet proof: 10 attempts, one transfer
+## Recorded testnet proof: 10 attempts, one transfer
 
 On December 20, 2026, one initial call and eight local journal lookups were followed by an independently signed replay from a fresh journal. Both on-chain calls succeeded. The first call transferred **0.001 test XLM**. The replay emitted **no transfer** and increased the recipient balance by **zero**.
 
-[Balance readings, receipt, and raw transfer events](evidence/testnet-replay-2026-12-20.json) · [First call](https://stellar.expert/explorer/testnet/tx/c49459eaa4defb405c19bee6f627de58ad8b390b580db6105e9e80d72f9e9c83) · [Replay](https://stellar.expert/explorer/testnet/tx/3b247451a63e1b2484d40866ff094e3395a5d5fc0a8917f0656d63f5690b06ae)
+[Balance readings, receipt, and raw transfer events](testnet-replay-2026-12-20.json) · [First call](https://stellar.expert/explorer/testnet/tx/c49459eaa4defb405c19bee6f627de58ad8b390b580db6105e9e80d72f9e9c83) · [Replay](https://stellar.expert/explorer/testnet/tx/3b247451a63e1b2484d40866ff094e3395a5d5fc0a8917f0656d63f5690b06ae)
 
 After setup, run `node lab/replay-proof.ts` to reproduce the result with disposable testnet accounts. The checked-in evidence is a saved run.
 
@@ -98,7 +121,7 @@ cargo build --locked --manifest-path contract/Cargo.toml --release --target wasm
 
 After setup, optional `npm run deploy` uploads the built WASM and writes a **new** testnet contract identity to deployment.json. This starts a separate uniqueness scope. The saved evidence remains tied to the original deployment.
 
-## Pitch
+## Legacy Chaos Lab pitch
 
 Open issue #1599. Show an invoice marked uncertain after a lost response. Run the lab, expand Ten attempts and compare the receipt ledgers. Show the killed worker's recovered hash. Close with the independently checked balance. A developer can adopt the SDK and contract without deploying an entire bulk disbursement platform.
 
