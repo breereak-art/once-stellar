@@ -1,0 +1,69 @@
+{
+  "network": "Stellar Testnet",
+  "capturedAt": "2026-12-25T13:46:00.543Z",
+  "scope": {
+    "payer": "GCHQZIF3L4LB7SHZL7TZJAP3C2QNU5Q2YF54M3ZFMKVSUUJKFVJAGB57",
+    "contract": "CAE5B4IXK67ILD3HNAHP5KCEKHWG7CBJZHMJ3FLSHYNB6YWPAJQMSY6K",
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT"
+  },
+  "csv": "item,reference,recipient,asset,stroops\nSalary,judge-proof-2796643c-0b9f-4c70-8e0e-f02f92fa6093,GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT,CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC,10000\nBonus,bonus-2796643c,GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT,CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC,10000\nSalary edit,judge-proof-2796643c-0b9f-4c70-8e0e-f02f92fa6093,GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT,CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC,12500\n",
+  "rows": [
+    {
+      "item": "Salary",
+      "reference": "judge-proof-2796643c-0b9f-4c70-8e0e-f02f92fa6093",
+      "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "stroops": "10000",
+      "status": "Paid",
+      "receipt": {
+        "amount": "10000",
+        "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "ledger": 6355763,
+        "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT"
+      },
+      "reason": "All fields match"
+    },
+    {
+      "item": "Bonus",
+      "reference": "bonus-2796643c",
+      "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "stroops": "10000",
+      "status": "Unresolved",
+      "reason": "No visible receipt"
+    },
+    {
+      "item": "Salary edit",
+      "reference": "judge-proof-2796643c-0b9f-4c70-8e0e-f02f92fa6093",
+      "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "stroops": "12500",
+      "status": "Conflict",
+      "receipt": {
+        "amount": "10000",
+        "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "ledger": 6355763,
+        "recipient": "GATGEPQQ7OZKBJOF2NHDRV66RGJDHQG2S5UXHE2JG5OUY6NM6V45ELDT"
+      },
+      "reason": "Mismatch · amount"
+    }
+  ],
+  "before": {
+    "ledger": 6436540,
+    "stroops": "100000020000"
+  },
+  "after": {
+    "ledger": 6436540,
+    "stroops": "100000020000"
+  },
+  "delta": "0",
+  "calls": [
+    "getLedgerEntries",
+    "getAccount",
+    "getAccount",
+    "simulateTransaction",
+    "simulateTransaction",
+    "getLedgerEntries"
+  ]
+}

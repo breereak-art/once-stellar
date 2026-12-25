@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-25T13:44:36.346Z",
+  "health": {
+    "status": "healthy",
+    "latestLedger": 6436523,
+    "latestLedgerCloseTime": "1798206274",
+    "oldestLedger": 6315564,
+    "oldestLedgerCloseTime": "1797601475",
+    "ledgerRetentionWindow": 120960
+  },
+  "results": [
+    {
+      "hash": "c49459eaa4defb405c19bee6f627de58ad8b390b580db6105e9e80d72f9e9c83",
+      "ledger": 6355763,
+      "status": "SUCCESS",
+      "withinWindow": true
+    },
+    {
+      "hash": "3b247451a63e1b2484d40866ff094e3395a5d5fc0a8917f0656d63f5690b06ae",
+      "ledger": 6355765,
+      "status": "SUCCESS",
+      "withinWindow": true
+    }
+  ]
+}

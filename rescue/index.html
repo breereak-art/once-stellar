@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ONCE · Payroll Rescue</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5ed;
+      color: #122f2b;
+      font:
+        16px/1.45 Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1130px;
+      margin: auto;
+      padding: 22px 24px;
+    }
+    header,
+    nav,
+    section,
+    .line,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #c9d4cd;
+      padding-bottom: 14px;
+    }
+    strong {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    strong i {
+      background: #183d35;
+      color: #dcff82;
+      padding: 4px 9px;
+      border-radius: 10px;
+      margin-right: 8px;
+    }
+    small,
+    code,
+    .tag {
+      font: 13px/1.5 monospace;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 62px);
+      letter-spacing: -0.06em;
+      margin: 20px 0 0;
+      line-height: 1.14;
+    }
+    p {
+      margin: 9px 0 18px;
+    }
+    section {
+      background: #153e36;
+      color: white;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+    section small {
+      color: #defa99;
+    }
+    button {
+      border: none;
+      background: #d8fa85;
+      color: #143c34;
+      font: bold 15px Arial;
+      padding: 14px 20px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(0.93);
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    a,
+    .link {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    .link {
+      padding: 7px;
+      background: none;
+    }
+    article {
+      background: white;
+      border: 1px solid #dce0d6;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    nav,
+    article > details {
+      padding: 14px 20px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      height: 128px;
+      white-space: pre;
+      font: 14px monospace;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1.9fr 1.8fr 1fr 1.4fr;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid #e5e8e1;
+    }
+    .row > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .row small {
+      display: block;
+      color: #536961;
+    }
+    .tag {
+      display: inline-block;
+      border-radius: 6px;
+      background: #eff2ef;
+      padding: 3px 10px;
+      font-weight: bold;
+    }
+    .Paid {
+      background: #d6f7e6;
+      color: #006642;
+    }
+    .Conflict {
+      background: #ffe1da;
+      color: #952f1f;
+    }
+    .Unresolved {
+      background: #fff1c6;
+      color: #785000;
+    }
+    #audit {
+      margin: 14px 0;
+      background: #e1ebe3;
+      padding: 14px 20px;
+      border-radius: 12px;
+    }
+    footer {
+      font-size: 14px;
+      margin: 18px 0;
+    }
+    details code {
+      display: block;
+    }
+    #scope {
+      margin: 10px 0;
+    }
+    summary {
+      font-size: 14px;
+    }
+    #note {
+      font-size: 14px;
+    }
+    section b {
+      font-size: 19px;
+    }
+    button:focus-visible {
+      outline: 3px solid orange;
+    }
+    @media (max-width: 720px) {
+      main {
+        padding: 15px;
+      }
+      .row {
+        grid-template-columns: 1fr 1.4fr;
+        padding: 12px;
+      }
+      .row > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      section,
+      nav {
+        padding: 14px;
+      }
+      section button {
+        width: 100%;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong><i>1</i> ONCE</strong
+      ><small>STELLAR TESTNET &nbsp; / &nbsp; BREE</small>
+    </header>
+    <h1>Payroll Rescue</h1>
+    <p>
+      The worker stopped mid-payroll. Which payments can you verify from the
+      original CSV?
+    </p>
+    <section>
+      <div>
+        <small id="phase">01 &nbsp; / &nbsp; SYNTHETIC RUN</small><br /><b
+          id="state"
+          >Payroll loaded · worker running</b
+        >
+      </div>
+      <button id="go" disabled>Simulate interruption ↯</button>
+    </section>
+    <article>
+      <nav>
+        <b id="title">payroll.csv</b>
+        <div>
+          <a href="/payroll.csv" download>Download CSV</a> &nbsp;
+          <button class="link" id="saved">Recorded run · Dec 25, 2026</button>
+        </div>
+      </nav>
+      <div id="rows" aria-live="polite"></div>
+      <details id="edit">
+        <summary>Edit synthetic CSV</summary>
+        <textarea aria-label="Synthetic CSV"></textarea
+        ><button id="apply">Apply rows</button>
+        <button class="link" id="reset">Restore original</button>
+      </details>
+    </article>
+    <div id="audit" class="line">
+      <b>Read only · no signer or submit action</b
+      ><small>Recipient balance will appear here</small>
+    </div>
+    <div id="note">
+      Unresolved never proves unpaid. Reconcile before taking action. The salary
+      edit tests a conflict on the original reference.
+    </div>
+    <footer>
+      <details>
+        <summary>Inspect payer, deployment & native token</summary>
+        <div id="scope"></div>
+      </details>
+      <a href="/proof" target="_blank"
+        >Dec 20 replay proof · 10 attempts / 1 transfer ↗</a
+      >
+    </footer>
+  </main>
+  <script type="module">
+    const $ = (s) => document.querySelector(s),
+      go = $("#go"),
+      editor = $("textarea"),
+      saved = $("#saved");
+    const original = await fetch("/payroll.csv").then((r) => r.text());
+    const scope = await fetch("/scope").then((r) => r.json());
+    function add(parent, tag, value, cls = "") {
+      const el = document.createElement(tag);
+      el.className = cls;
+      el.textContent = value;
+      parent.append(el);
+      return el;
+    }
+    for (const [k, v] of Object.entries(scope))
+      add($("#scope"), "code", k + " " + v);
+    const short = (s) =>
+      s?.length > 23 ? s.slice(0, 12) + "…" + s.slice(-7) : s || "—";
+    let csv,
+      stopped = false;
+    function render(rows) {
+      $("#rows").replaceChildren();
+      for (const r of rows) {
+        const row = add($("#rows"), "div", "", "row");
+        add(row, "b", r.item || "Invalid row");
+        const d = add(row, "details", "");
+        add(d, "summary", short(r.reference));
+        for (const [k, v] of Object.entries(r))
+          add(
+            d,
+            "code",
+            k + " " + (typeof v === "object" ? JSON.stringify(v) : v),
+          );
+        add(row, "small", short(r.recipient));
+        const a = add(row, "div", r.stroops || "—");
+        add(
+          a,
+          "small",
+          r.asset === scope.asset ? "XLM · stroops" : "token units",
+        );
+        const s = add(row, "div", "");
+        add(s, "span", r.status || "Pending", "tag " + (r.status || ""));
+        add(s, "small", r.reason || "Awaiting inspection");
+      }
+    }
+    function load(data) {
+      csv = editor.value = data;
+      $("#edit").open = false;
+      $("#title").textContent = "payroll.csv · synthetic";
+      render(
+        data
+          .trimEnd()
+          .split("\n")
+          .slice(1, 11)
+          .map((line) => {
+            const [item, reference, recipient, asset, stroops] =
+              line.split(",");
+            return { item, reference, recipient, asset, stroops };
+          }),
+      );
+      $("#audit").textContent = "Read only · no signer or submit action";
+      if (stopped) {
+        $("#phase").textContent = "02 / SIMULATED CRASH";
+        $("#state").textContent = "Journal lost · transaction hash lost";
+        go.textContent = "Inspect live receipts →";
+      }
+    }
+    load(original);
+    go.disabled = false;
+    $("#apply").onclick = () => load(editor.value);
+    $("#reset").onclick = () => load(original);
+    async function run(recorded) {
+      stopped = true;
+      load(recorded ? original : csv);
+      document
+        .querySelectorAll("button,textarea")
+        .forEach((x) => (x.disabled = true));
+      $("#state").textContent = recorded
+        ? "Opening recorded evidence…"
+        : "Reading testnet in a fresh process…";
+      try {
+        const response = await fetch(
+          recorded ? "/recorded" : "/inspect",
+          recorded
+            ? {}
+            : {
+                method: "POST",
+                headers: { "Content-Type": "text/csv" },
+                body: csv,
+              },
+        );
+        if (!response.ok) throw Error();
+        const x = await response.json();
+        csv = editor.value = x.csv;
+        render(x.rows);
+        $("#phase").textContent =
+          (recorded ? "RECORDED · OFFLINE SNAPSHOT" : "LIVE QUERY · TESTNET") +
+          " / " +
+          x.capturedAt.slice(0, 19).replace("T", " ") +
+          " UTC";
+        $("#state").textContent =
+          x.rows.filter((r) => r.status === "Paid").length +
+          " paid · " +
+          x.rows.filter((r) => r.status !== "Paid").length +
+          " to review";
+        const a = $("#audit");
+        a.replaceChildren();
+        add(
+          a,
+          "b",
+          x.delta === null
+            ? "Balance unavailable"
+            : "Fixture recipient Δ " + x.delta + " stroops",
+        );
+        add(
+          a,
+          "small",
+          x.delta === null
+            ? "No balance inference"
+            : x.before.stroops + " → " + x.after.stroops,
+        );
+        add(a, "b", "0 submissions");
+        const link = add(a, "a", "Save JSON");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(x, null, 2)], { type: "application/json" }),
+        );
+        link.download = "once-rescue.json";
+      } catch {
+        $("#state").textContent = "Unresolved · inspection unavailable";
+        $("#rows").textContent = "Use the recorded run or try again.";
+      } finally {
+        document
+          .querySelectorAll("button,textarea")
+          .forEach((x) => (x.disabled = false));
+        go.textContent = "Inspect live receipts →";
+      }
+    }
+    go.onclick = () => {
+      if (stopped) return run(false);
+      stopped = true;
+      load(csv);
+    };
+    saved.onclick = () => run(true);
+  </script>
+</html>
